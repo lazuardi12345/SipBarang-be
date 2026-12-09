@@ -139,7 +139,7 @@ model DeliveryOrderDocument {
   id                    String        @id @default(uuid()) @db.VarChar(64)
   orderId               String        @unique @map("order_id") @db.VarChar(64)
   order                 DeliveryOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  noDocPerusahaan       String?       @map("no_doc_perusahaan") @db.VarChar(100)
+  noDocPerusahaan       String?       @map("no_doc_perusahaan") @db.VarChar(500)
   tglDocPerusahaan      DateTime?     @map("tgl_doc_perusahaan") @db.Date
   namaToko              String?       @map("nama_toko") @db.VarChar(200)
   salesman              String?       @db.VarChar(150)
@@ -260,7 +260,7 @@ model InvoiceItem {
   invoice          Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
   deliveryOrderId  String?  @map("delivery_order_id") @db.VarChar(64)
   noDO             String?  @map("no_do") @db.VarChar(100)
-  noDocPerusahaan  String?  @map("no_doc_perusahaan") @db.VarChar(100)
+  noDocPerusahaan  String?  @map("no_doc_perusahaan") @db.VarChar(500)
   tglDocPerusahaan DateTime? @map("tgl_doc_perusahaan") @db.Date
   namaToko         String?  @map("nama_toko") @db.VarChar(200)
   areaDistribusi   String?  @map("area_distribusi") @db.VarChar(200)

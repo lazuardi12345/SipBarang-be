@@ -243,6 +243,20 @@ async function migrate() {
     throw err;
   }
 
+  try {
+    await conn.query(
+      "ALTER TABLE `delivery_order_documents` MODIFY COLUMN `no_doc_perusahaan` VARCHAR(500) NULL"
+    );
+    await conn.query(
+      "ALTER TABLE `invoice_items` MODIFY COLUMN `no_doc_perusahaan` VARCHAR(500) NULL"
+    );
+    console.log("✅ Kolom 'no_doc_perusahaan' mendukung multi-DOC (VARCHAR(500)).");
+  } catch (err) {
+    console.error("❌ Sinkronisasi kolom no_doc_perusahaan gagal:", err.message);
+    await conn.end();
+    throw err;
+  }
+
   await conn.end();
   console.log("\n🎉 Migrasi selesai! Database siap digunakan.\n");
 }

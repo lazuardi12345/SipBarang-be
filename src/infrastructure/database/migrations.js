@@ -110,7 +110,7 @@ export const CREATE_DELIVERY_ORDER_DOCUMENTS_TABLE = `
   CREATE TABLE IF NOT EXISTS \`delivery_order_documents\` (
     \`id\`                   VARCHAR(64)   NOT NULL PRIMARY KEY,
     \`order_id\`             VARCHAR(64)   NOT NULL UNIQUE,
-    \`no_doc_perusahaan\`    VARCHAR(100)  NULL,
+    \`no_doc_perusahaan\`    VARCHAR(500)  NULL,
     \`tgl_doc_perusahaan\`   DATE          NULL,
     \`nama_toko\`            VARCHAR(200)  NULL,
     \`salesman\`             VARCHAR(150)  NULL,
@@ -246,7 +246,7 @@ export const CREATE_INVOICE_ITEMS_TABLE = `
     \`invoice_id\`       VARCHAR(64)   NOT NULL,
     \`delivery_order_id\` VARCHAR(64)  NULL,
     \`no_do\`            VARCHAR(100)  NULL,
-    \`no_doc_perusahaan\` VARCHAR(100) NULL,
+    \`no_doc_perusahaan\` VARCHAR(500) NULL,
     \`tgl_doc_perusahaan\` DATE       NULL,
     \`nama_toko\`        VARCHAR(200)  NULL,
     \`area_distribusi\`  VARCHAR(200)  NULL,
